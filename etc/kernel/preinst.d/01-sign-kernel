@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+
+sbsign /usr/src/linux/arch/x86/boot/bzImage \
+    --cert /root/kernel_key.pem \
+    --key /root/kernel_key.pem \
+    --output /usr/src/linux/arch/x86/boot/bzImage
