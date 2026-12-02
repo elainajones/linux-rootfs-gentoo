@@ -1,6 +1,23 @@
 #!/usr/bin/env bash
 set -e
 
+RED='\033[0;31m'
+RESET='\033[0m'
+
+extra_firmware="$(\
+    grep -oP '(?<=CONFIG_EXTRA_FIRMWARE=").+(?=")' \
+    /usr/src/linux/.config \
+)"
+for i in $extra_firmware; do
+    if ! [ -e "/lib/firmware/$i" ]; then
+        echo -e "${RED}${i} in CONFIG_EXTRA_FIRMWARE "`
+            `"does not exist!${RESET}"
+        exit 1
+    fi
+done
+
+cd /usr/src/linux && make modules_install
+
 sbsign /usr/src/linux/arch/x86/boot/bzImage \
     --cert /root/kernel_key.pem \
     --key /root/kernel_key.pem \
