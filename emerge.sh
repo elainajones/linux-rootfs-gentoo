@@ -58,7 +58,6 @@ declare base=(
     "app-arch/zip"
     # dev-lang/go
     # Networking
-    "net-analyzer/netcat"
     "net-analyzer/arp-scan"
     "net-analyzer/nmap"
     "net-misc/networkmanager"
