@@ -87,6 +87,9 @@ declare base=(
     "www-client/links"
     # Secure boot
     "app-crypt/sbsigntools"
+    "sys-boot/shim"
+    "sys-boot/mokutil"
+    "sys-boot/efibootmgr"
 )
 
 declare desktop=(
@@ -131,6 +134,12 @@ declare desktop=(
     # Vitalization
     "app-emulation/qemu"
     "app-emulation/virt-manager"
+)
+
+nvidia=(
+    "x11-drivers/nvidia-drivers"
+)
+amd=(
 )
 
 args=()
