@@ -109,6 +109,7 @@ declare desktop=(
     "app-dicts/myspell-en"
     # Web
     "www-client/firefox"
+    "net-im/discord"
     # Multimedia
     "app-text/atril"
     "app-office/libreoffice"
