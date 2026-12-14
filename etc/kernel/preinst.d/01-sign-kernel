@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -eu
 
 RED='\033[0;31m'
 RESET='\033[0m'
@@ -15,6 +15,13 @@ for i in $extra_firmware; do
         exit 1
     fi
 done
+
+# Remove stale modules to avoid unexpected loading unless
+# explicitly enabled.
+kernelrelease="$(make -s -C /usr/src/linux kernelrelease)"
+find /lib/modules -mindepth 1 -maxdepth 1 \
+    -type d -name "$kernelrelease" \
+    -exec rm -rv -- {} +
 
 cd /usr/src/linux && make modules_install
 
