@@ -61,6 +61,9 @@ declare base=(
     "net-analyzer/arp-scan"
     "net-analyzer/nmap"
     "net-misc/networkmanager"
+    # VPN
+    "net-vpn/openvpn"
+    "net-vpn/wireguard-tools"
     # System/Admin tools
     "sys-apps/pciutils"
     "sys-apps/usbutils"
