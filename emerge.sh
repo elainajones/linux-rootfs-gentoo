@@ -118,6 +118,7 @@ declare desktop=(
     "media-video/mpv"
     "media-video/vlc"
     "media-gfx/inkscape"
+    "media-gfx/gimp"
     "app-text/pdfarranger"
     # XFCE
     "x11-misc/redshift"
