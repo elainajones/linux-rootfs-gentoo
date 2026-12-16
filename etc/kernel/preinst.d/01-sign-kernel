@@ -18,10 +18,13 @@ done
 
 # Remove stale modules to avoid unexpected loading unless
 # explicitly enabled.
-kernelrelease="$(make -s -C /usr/src/linux kernelrelease)"
-find /lib/modules -mindepth 1 -maxdepth 1 \
-    -type d -name "$kernelrelease" \
-    -exec rm -rv -- {} +
+#
+# Leave commented if you use out-of-tree modules, such as
+# the Nvidia proprietary drivers!
+# kernelrelease="$(make -s -C /usr/src/linux kernelrelease)"
+# find /lib/modules -mindepth 1 -maxdepth 1 \
+#     -type d -name "$kernelrelease" \
+#     -exec rm -rv -- {} +
 
 cd /usr/src/linux && make modules_install
 
