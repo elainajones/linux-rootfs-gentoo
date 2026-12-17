@@ -1,0 +1,6 @@
+src='/boot/grub/grub.cfg'
+dest='/boot/EFI/Gentoo/grub.cfg'
+if [ -e $src ]; then
+    mv $src $dest
+fi
+find /boot/grub/ -iname 'grub.cfg*' -delete
